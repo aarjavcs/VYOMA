@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mission Control Access — Autonomous Orbital Defense System.">
+  <title>Mission Control — AODS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+
+  <div class="login-page">
+    <canvas id="login-particles-canvas"></canvas>
+
+    <!-- Subtle ring decorations -->
+    <div class="login-decoration login-decoration-1"></div>
+    <div class="login-decoration login-decoration-2"></div>
+
+    <!-- Card -->
+    <div class="login-card">
+      <a href="index.html" class="login-back" id="back-link">← Back</a>
+
+      <div class="login-header">
+        <div class="login-icon">⬡</div>
+        <h1>Mission Control</h1>
+        <p>Authenticate to access orbital defense systems</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="login" id="tab-login">Login</button>
+        <button class="login-tab" data-tab="signup" id="tab-signup">Create Account</button>
+      </div>
+
+      <!-- Login -->
+      <div class="login-form-panel active" id="panel-login">
+        <form id="login-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Operator ID</label>
+            <input class="form-input" type="email" id="login-email"
+                   placeholder="operator@aods.space" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Access Key</label>
+            <div class="password-wrapper">
+              <input class="form-input" type="password" id="login-password"
+                     placeholder="Enter access key" required>
+              <button type="button" class="password-toggle" data-target="login-password" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit">
+            Authenticate →
+          </button>
+        </form>
+
+        <div class="login-divider">or</div>
+
+        <div class="login-footer-text">
+          New operator? <a href="#" id="switch-to-signup">Request access</a>
+        </div>
+      </div>
+
+      <!-- Signup -->
+      <div class="login-form-panel" id="panel-signup">
+        <form id="signup-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Callsign</label>
+            <input class="form-input" type="text" id="signup-name"
+                   placeholder="Enter callsign" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Operator ID</label>
+            <input class="form-input" type="email" id="signup-email"
+                   placeholder="operator@aods.space" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Access Key</label>
+            <div class="password-wrapper">
+              <input class="form-input" type="password" id="signup-password"
+                     placeholder="Min 8 characters" required minlength="8">
+              <button type="button" class="password-toggle" data-target="signup-password" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">Confirm Key</label>
+            <div class="password-wrapper">
+              <input class="form-input" type="password" id="signup-confirm"
+                     placeholder="Re-enter access key" required minlength="8">
+              <button type="button" class="password-toggle" data-target="signup-confirm" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-org">Organization</label>
+            <input class="form-input" type="text" id="signup-org"
+                   placeholder="e.g. ISRO, SpaceX (optional)">
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit">
+            Create Account →
+          </button>
+        </form>
+
+        <div class="login-divider">or</div>
+
+        <div class="login-footer-text">
+          Already authorized? <a href="#" id="switch-to-login">Login here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vyoma Fleet Management — Monitor and manage your orbital assets.">
+  <title>Fleet — Vyoma Mission Control</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+
+  <div class="app-layout">
+    <main class="main-content">
+      <div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1>Fleet Management</h1>
+          <p>Monitor and manage your orbital assets</p>
+        </div>
+        <button class="btn btn-primary" id="btn-register-rocket" style="height:fit-content;">+ Register Rocket</button>
+      </div>
+
+      <div class="page-body">
+        <!-- Fleet Health -->
+        <div class="stats-grid" id="fleet-health-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">Fleet Health</div>
+            <div class="stat-card-value" id="fh-score">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Total Rockets</div>
+            <div class="stat-card-value" id="fh-total">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Active</div>
+            <div class="stat-card-value stat-change-up" id="fh-active">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Avg Fuel</div>
+            <div class="stat-card-value" id="fh-fuel">—</div>
+          </div>
+        </div>
+
+        <!-- Rocket Cards -->
+        <div class="rocket-grid" id="rocket-grid">
+          <div class="loading-state" style="grid-column:1/-1;">
+            <div class="loading-spinner"></div>
+            <p>Loading fleet...</p>
+          </div>
+        </div>
+
+        <!-- Launch Progress Panel (hidden by default) -->
+        <div class="panel" id="launch-progress-panel" style="margin-top:24px; display:none;">
+          <div class="panel-header">
+            <div class="panel-title" id="launch-progress-title">🚀 Launch Pipeline</div>
+            <button class="panel-action" id="btn-abort-launch" style="color:#ef4444; cursor:pointer;">✕ Abort</button>
+          </div>
+          <div class="panel-body" id="launch-progress-body">
+            <!-- Steps injected by JS -->
+          </div>
+        </div>
+
+        <!-- Launch Results (after completion) -->
+        <div class="panel" id="launch-results-panel" style="margin-top:20px; display:none;">
+          <div class="panel-header">
+            <div class="panel-title">📊 Launch Report</div>
+            <button class="panel-action" onclick="document.getElementById('launch-results-panel').style.display='none'" style="cursor:pointer;">✕ Close</button>
+          </div>
+          <div class="panel-body" id="launch-results-body"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Register Rocket Modal -->
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Register New Rocket</div>
+        <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
+      </div>
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-id">Rocket ID</label>
+          <input class="form-input" type="text" id="reg-id" placeholder="e.g. RKT-FALCON-9" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Name</label>
+          <input class="form-input" type="text" id="reg-name" placeholder="e.g. Falcon 9 Block 5" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-altitude">Target Altitude (km)</label>
+          <input class="form-input" type="number" id="reg-altitude" placeholder="e.g. 400" step="0.1">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('register-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Launch Confirmation Modal -->
+  <div class="modal-overlay" id="launch-modal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <div class="modal-title">🚀 Launch Rocket</div>
+        <button class="modal-close" onclick="closeModal('launch-modal')">✕</button>
+      </div>
+      <div style="padding:0 24px;">
+        <p style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:16px;">
+          This will activate the rocket, run the full SSA pipeline, and start live telemetry.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Rocket</label>
+          <div id="launch-rocket-name" style="font-size:1.1rem; font-weight:600; color:var(--color-text);"></div>
+          <div id="launch-rocket-id" class="text-mono" style="font-size:0.72rem; color:var(--color-text-muted);"></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="launch-lat">Launch Latitude</label>
+            <input class="form-input" type="number" id="launch-lat" value="13.73" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="launch-lng">Launch Longitude</label>
+            <input class="form-input" type="number" id="launch-lng" value="80.23" step="0.01">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="launch-target-alt">Target Altitude (km)</label>
+          <input class="form-input" type="number" id="launch-target-alt" value="400" step="1">
+        </div>
+      </div>
+      <div style="padding:16px 24px; display:flex; gap:10px;">
+        <button class="btn btn-secondary" onclick="closeModal('launch-modal')" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-launch" style="flex:2; background:linear-gradient(135deg, #34d399, #059669);">
+          🚀 Launch & Run Full Pipeline
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/launch-engine.js"></script>
+  <script src="js/fleet.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vyoma Mission Control — Real-time orbital intelligence dashboard.">
+  <title>Dashboard — Vyoma Mission Control</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+
+  <div class="app-layout">
+    <!-- Sidebar injected by sidebar.js -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Mission Control</h1>
+        <p>Real-time orbital intelligence overview</p>
+      </div>
+
+      <div class="page-body">
+        <!-- Stats -->
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Objects</div>
+            <div class="stat-card-value" id="stat-objects">—</div>
+            <div class="stat-card-sub">Tracked in orbit</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Active Rockets</div>
+            <div class="stat-card-value" id="stat-rockets">—</div>
+            <div class="stat-card-sub">Fleet assets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Active Alerts</div>
+            <div class="stat-card-value" id="stat-alerts-count">—</div>
+            <div class="stat-card-sub">Conjunction warnings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Mission Success</div>
+            <div class="stat-card-value" id="stat-success">—</div>
+            <div class="stat-card-sub">Average score</div>
+          </div>
+        </div>
+
+        <!-- Charts & Alerts -->
+        <div class="content-grid">
+          <!-- Collision Trend -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Collision Trend</div>
+              <div class="panel-action">Last 30 events</div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container">
+                <canvas id="collision-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuel Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Fleet Fuel Levels</div>
+              <div class="panel-action">All rockets</div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container">
+                <canvas id="fuel-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Alerts Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Recent Alerts</div>
+            <a href="/alerts.html" class="panel-action">View all →</a>
+          </div>
+          <div class="panel-body panel-body-flush panel-scroll" id="alerts-container">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading alerts...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Status -->
+        <div class="panel" style="margin-top: 20px;">
+          <div class="panel-header">
+            <div class="panel-title">Live Telemetry Status</div>
+            <div class="panel-action" id="telemetry-refresh">↻ Refresh</div>
+          </div>
+          <div class="panel-body panel-body-flush panel-scroll" id="telemetry-container">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading telemetry...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Launch Windows -->
+        <div class="panel" style="margin-top: 20px;">
+          <div class="panel-header">
+            <div class="panel-title">Launch Windows</div>
+            <div class="panel-action">Upcoming safe windows</div>
+          </div>
+          <div class="panel-body panel-body-flush panel-scroll" id="launch-windows-container">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading launch windows...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Replay Timeline  -->
+        <div class="panel" style="margin-top: 20px;">
+          <div class="panel-header">
+            <div class="panel-title">Replay Timeline</div>
+            <div class="panel-action">Historical orbital data</div>
+          </div>
+          <div class="panel-body panel-body-flush panel-scroll" id="replay-container">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading replay data...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Intelligence — Vyoma Mission Control</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* High-tech intelligence overrides */
+    .intel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .intel-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .intel-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(52, 211, 153, 0.2);
+      transform: translateY(-4px);
+    }
+    .intel-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .intel-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .intel-badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: rgba(52, 211, 153, 0.1);
+      color: #34d399;
+      border-radius: 100px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .status-feed {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .status-item:last-child { border: none; }
+    .status-label { font-size: 0.8rem; color: var(--color-text-muted); }
+    .status-value { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem; color: #fff; }
+
+    .collision-ticker {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .collision-severity {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .ai-insight-box {
+      border-left: 2px solid #60a5fa;
+      padding-left: 16px;
+      margin-top: 16px;
+    }
+
+    /* Glow animation */
+    @keyframes glow-line {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .glow-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.5), transparent);
+      animation: glow-line 3s linear infinite;
+    }
+
+    /* System Integrity Scrolling Feed */
+    .system-feed {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.7rem;
+      color: #34d399;
+      background: rgba(0,0,0,0.2);
+      padding: 12px;
+      border-radius: 10px;
+      height: 120px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+    .system-line { margin-bottom: 4px; opacity: 0.8; }
+    .system-line span { color: #f59e0b; }
+  </style>
+</head>
+<body class="dashboard-body">
+  <div id="sidebar-container"></div>
+
+  <main class="main-content">
+    <header class="page-header" style="justify-content: space-between;">
+      <div>
+        <h1 class="page-title">Mission Intelligence War Room</h1>
+        <p class="page-subtitle">Real-time command & analytics aggregating all 15+ backend services.</p>
+      </div>
+      <div style="text-align: right;">
+        <div id="system-time" style="font-family: 'Outfit'; font-size: 1.2rem; font-weight: 600; color: #fff;">00:00:00 UTC</div>
+        <div style="font-size: 0.7rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px;">Sentinel Operational</div>
+      </div>
+    </header>
+
+    <!-- Global SSA Status Ticker -->
+    <div class="stats-grid" id="global-stats-ticker">
+      <div class="stat-card">
+        <div class="stat-card-label">Objects in Catalog</div>
+        <div class="stat-card-value" id="count-objects">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Active Hazards</div>
+        <div class="stat-card-value" id="count-hazards" style="color: #ef4444;">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">AI Prediction Accuracy</div>
+        <div class="stat-card-value" style="color: #34d399;">98.2%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Avoidance Fuel Saved</div>
+        <div class="stat-card-value" style="color: #60a5fa;">12.4%</div>
+      </div>
+    </div>
+
+    <div class="intel-grid">
+      <!-- 1. Collision Watchdog (CDM Feed) -->
+      <div class="intel-card">
+        <div class="glow-overlay"></div>
+        <div class="intel-card-header">
+          <div class="intel-card-title">📡 Collision Watchdog</div>
+          <span class="intel-badge">Live Feed</span>
+        </div>
+        <div id="cdm-feed-container">
+          <div class="loading-state"><div class="loading-spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- 2. AI Intelligence (PINN & PPO) -->
+      <div class="intel-card">
+        <div class="intel-card-header">
+          <div class="intel-card-title">🧠 Trajectory Prediction</div>
+          <span class="intel-badge">Operational</span>
+        </div>
+        <div id="ai-prediction-container">
+          <div class="loading-state"><div class="loading-spinner"></div></div>
+        </div>
+        <div class="ai-insight-box">
+          <div class="status-label">PPO Avoidance Maneuver</div>
+          <div id="ppo-plan-container" style="font-family: 'Inter'; font-size: 0.8rem; margin-top:8px;">—</div>
+        </div>
+      </div>
+
+      <!-- 3. Fleet & Mission Sentinel -->
+      <div class="intel-card">
+        <div class="intel-card-header">
+          <div class="intel-card-title">🚀 Fleet Sentinel</div>
+          <span class="intel-badge">High Readiness</span>
+        </div>
+        <ul class="status-feed" id="fleet-sentinel-list">
+          <!-- Populated by JS -->
+        </ul>
+        <div class="system-feed" id="integrity-feed">
+          <div class="system-line">[SYSTEM] <span>BOOT</span> Mission Intelligence Sentinel v1.0.4</div>
+          <div class="system-line">[API] <span>PING</span> SGP4 Propagation Engine OK 24ms</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Expanded Missions Monitor (No more "Empty") -->
+    <section style="margin-top: 32px;">
+      <h2 style="font-family: 'Outfit'; font-size: 1.2rem; margin-bottom: 16px;">Active Mission Command</h2>
+      <div id="mission-intelligence-table" class="intel-card" style="padding: 0; overflow: hidden; border: none;">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/intelligence.js"></script>
+</body>
+</html>

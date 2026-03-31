@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vyoma Digital Twin — Live rocket telemetry and collision analysis.">
+  <title>Rocket Detail — Vyoma Mission Control</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+
+  <div class="app-layout">
+    <main class="main-content">
+      <div class="page-header">
+        <h1 id="rocket-title">Rocket Detail</h1>
+        <p id="rocket-subtitle">Digital Twin — Live Telemetry</p>
+      </div>
+
+      <div class="page-body">
+        <!-- Live Telemetry Gauges -->
+        <div class="telemetry-grid" id="telemetry-gauges">
+          <div class="gauge-card">
+            <div class="gauge-value" id="gauge-altitude">—</div>
+            <div class="gauge-label">Altitude <span class="gauge-unit">km</span></div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-value" id="gauge-velocity">—</div>
+            <div class="gauge-label">Velocity <span class="gauge-unit">km/s</span></div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-value" id="gauge-fuel">—</div>
+            <div class="gauge-label">Fuel <span class="gauge-unit">%</span></div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-value" id="gauge-deviation">—</div>
+            <div class="gauge-label">Route Dev <span class="gauge-unit">km</span></div>
+          </div>
+        </div>
+
+        <!-- Position Coordinates -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <div class="panel-title">Orbital Position (ECI Frame)</div>
+            <div class="panel-action">Live · SGP4 computed</div>
+          </div>
+          <div class="panel-body" id="position-coords">
+            <div class="loading-state" style="min-height:80px;">
+              <div class="loading-spinner"></div>
+              <p>Computing position...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <!-- Telemetry History Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Telemetry History</div>
+              <div class="panel-action">Last 100 points</div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-container" style="height:250px;">
+                <canvas id="history-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collision Risk -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Collision Risk</div>
+            </div>
+            <div class="panel-body" id="collision-panel">
+              <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Analyzing collision probability...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <!-- Maneuver Recommendation -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Maneuver Recommendation</div>
+              <div class="panel-action">PPO AI Engine</div>
+            </div>
+            <div class="panel-body" id="maneuver-panel">
+              <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Computing optimal maneuver...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- What-If Simulator -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">What-If Simulator</div>
+            </div>
+            <div class="panel-body">
+              <form id="whatif-form">
+                <div class="form-group">
+                  <label class="form-label" for="whatif-altitude">Target Altitude (km)</label>
+                  <input class="form-input" type="number" id="whatif-altitude" placeholder="e.g. 420" step="0.1">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Run Simulation →</button>
+              </form>
+              <div id="whatif-result"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Debris -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Stage Debris Events</div>
+          </div>
+          <div class="panel-body panel-body-flush" id="debris-panel">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading debris data...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/rocket.js"></script>
+</body>
+</html>

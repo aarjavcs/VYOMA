@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vyoma Settings — Organization and account settings.">
+  <title>Settings — Vyoma Mission Control</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+  <div class="app-layout">
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Settings</h1>
+        <p>Manage your organization and account</p>
+      </div>
+
+      <div class="page-body">
+        <div class="content-grid">
+          <!-- Organization -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">🏢 Organization</div>
+            </div>
+            <div class="panel-body" id="org-container">
+              <div class="loading-state"><div class="loading-spinner"></div></div>
+            </div>
+          </div>
+
+          <!-- User Profile -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">👤 Your Account</div>
+            </div>
+            <div class="panel-body" id="user-container">
+              <div class="loading-state"><div class="loading-spinner"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div class="panel" style="margin-top:20px;" id="admin-section" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title">🔐 Admin Controls</div>
+          </div>
+          <div class="panel-body">
+            <p style="font-size:0.82rem; color:var(--color-text-muted); margin-bottom:14px;">
+              Change a team member's role. Only admins can do this.
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="role-user-id">User ID</label>
+                <input class="form-input" type="number" id="role-user-id" placeholder="e.g. 2">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="role-select">New Role</label>
+                <select class="form-select" id="role-select">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" id="btn-update-role" style="height:42px;">Update Role</button>
+            </div>
+            <div id="role-result" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vyoma 3D Orbit Viewer — Real-time visualization of orbital debris, rocket trajectories, and danger zones around Earth.">
+  <title>3D Orbit Viewer — Vyoma</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/orbit-viewer.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+<body class="page-transition">
+
+  <!-- 3D Canvas (full screen) -->
+  <canvas id="orbit-canvas"></canvas>
+
+      <!-- HUD Overlay -->
+      <div class="orbit-hud">
+        <div class="orbit-hud-header">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <a href="dashboard.html" class="orbit-btn" style="width: auto; margin: 0; padding: 6px 16px; text-decoration: none; display: inline-block;">← Back</a>
+            <div class="orbit-hud-title">
+              <span class="orbit-hud-dot"></span>
+              3D ORBIT VIEWER
+            </div>
+          </div>
+          <div class="orbit-hud-status" id="hud-status">INITIALIZING...</div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="orbit-hud-stats">
+          <div class="orbit-stat">
+            <div class="orbit-stat-value" id="stat-rockets">0</div>
+            <div class="orbit-stat-label">ROCKETS</div>
+          </div>
+          <div class="orbit-stat">
+            <div class="orbit-stat-value" id="stat-debris">0</div>
+            <div class="orbit-stat-label">DEBRIS</div>
+          </div>
+          <div class="orbit-stat">
+            <div class="orbit-stat-value" id="stat-danger-zones">0</div>
+            <div class="orbit-stat-label">DANGER ZONES</div>
+          </div>
+          <div class="orbit-stat">
+            <div class="orbit-stat-value" id="stat-collisions">0</div>
+            <div class="orbit-stat-label">ACTIVE THREATS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls panel -->
+      <div class="orbit-controls-panel">
+        <div class="orbit-control-group">
+          <label class="orbit-control-label">Visualization Layers</label>
+          <div class="orbit-toggle-row">
+            <label class="orbit-toggle">
+              <input type="checkbox" id="toggle-rockets" checked>
+              <span class="orbit-toggle-slider"></span>
+              <span class="orbit-toggle-text">Rockets</span>
+            </label>
+            <label class="orbit-toggle">
+              <input type="checkbox" id="toggle-debris" checked>
+              <span class="orbit-toggle-slider"></span>
+              <span class="orbit-toggle-text">Debris Field</span>
+            </label>
+            <label class="orbit-toggle">
+              <input type="checkbox" id="toggle-orbits" checked>
+              <span class="orbit-toggle-slider"></span>
+              <span class="orbit-toggle-text">Orbit Paths</span>
+            </label>
+            <label class="orbit-toggle">
+              <input type="checkbox" id="toggle-danger" checked>
+              <span class="orbit-toggle-slider"></span>
+              <span class="orbit-toggle-text">Danger Spheres</span>
+            </label>
+            <label class="orbit-toggle">
+              <input type="checkbox" id="toggle-predictions" checked>
+              <span class="orbit-toggle-slider"></span>
+              <span class="orbit-toggle-text">Prediction Arcs</span>
+            </label>
+          </div>
+        </div>
+        <div class="orbit-control-group">
+          <label class="orbit-control-label">Camera</label>
+          <button class="orbit-btn" id="btn-reset-cam">Reset View</button>
+          <button class="orbit-btn" id="btn-top-view">Top View</button>
+          <button class="orbit-btn" id="btn-side-view">Side View</button>
+        </div>
+      </div>
+
+      <!-- Info tooltip -->
+      <div class="orbit-tooltip" id="orbit-tooltip" style="display:none;">
+        <div class="orbit-tooltip-title" id="tooltip-title"></div>
+        <div class="orbit-tooltip-body" id="tooltip-body"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="orbit-legend">
+        <div class="orbit-legend-item"><span class="orbit-legend-dot" style="background:#00ff88;"></span> Your Rockets</div>
+        <div class="orbit-legend-item"><span class="orbit-legend-dot" style="background:#ff4444;"></span> Debris / Threats</div>
+        <div class="orbit-legend-item"><span class="orbit-legend-dot" style="background:#ffaa00;"></span> Prediction Arc</div>
+        <div class="orbit-legend-item"><span class="orbit-legend-dot" style="background:rgba(255,60,60,0.15);"></span> Danger Sphere</div>
+      </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/orbit-viewer.js"></script>
+</body>
+</html>

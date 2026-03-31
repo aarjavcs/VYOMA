@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Autonomous Orbital Defense System — AI-powered real-time collision prediction and satellite protection.">
+  <title>AODS — Autonomous Orbital Defense System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>">
+</head>
+
+<body class="page-transition">
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-dot"></span>
+        व्योमA
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#orbital" class="nav-link">Orbital View</a>
+        <a href="login.html" class="btn btn-secondary" style="padding: 8px 20px; font-size: 0.78rem;">Login →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          System active · All sectors monitored
+        </div>
+
+        <h1 class="hero-title">
+          Autonomous<br>Orbital Defense<br><em>System</em>
+        </h1>
+
+        <p class="hero-subtitle">
+          AI-powered real-time collision prediction and autonomous
+          satellite protection across every orbital trajectory.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="login.html" class="btn btn-primary" id="btn-launch">Launch Dashboard →</a>
+          <a href="login.html" class="btn btn-secondary" id="btn-login">Mission Control</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="stat-debris">34,520</div>
+            <div class="stat-label">Tracked Objects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-alerts">127</div>
+            <div class="stat-label">Active Alerts</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-maneuvers">82%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earth -->
+      <div class="hero-earth">
+        <div class="earth-container" id="earth-threejs-mount">
+          <div class="earth-glow"></div>
+          <img src="assets/earth.png" class="earth-image" alt="Earth from space">
+          <canvas id="earth-swarm-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <h2>Core capabilities</h2>
+        <p>Three integrated systems working in concert to protect orbital infrastructure.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" id="feature-tracking">
+          <div class="feature-icon">◎</div>
+          <h3>Real-Time Debris Tracking</h3>
+          <p>
+            Continuous monitoring of 34,000+ orbital objects using multi-spectrum
+            sensor fusion. Sub-centimeter precision at LEO altitudes.
+          </p>
+        </div>
+
+        <div class="feature-card" id="feature-prediction">
+          <div class="feature-icon">⧫</div>
+          <h3>AI Collision Prediction</h3>
+          <p>
+            Deep learning models predict conjunction events 72 hours in advance
+            with 85% accuracy. Zero false negatives since deployment.
+          </p>
+        </div>
+
+        <div class="feature-card" id="feature-maneuver">
+          <div class="feature-icon">△</div>
+          <h3>Autonomous Maneuvers</h3>
+          <p>
+            Fuel-optimal avoidance trajectories computed in real-time.
+            Autonomous execution with operator override capability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orbital Preview -->
+  <section class="orbital-preview" id="orbital">
+    <div class="container">
+      <div class="orbital-preview-content">
+        <div class="orbital-preview-text">
+          <h2>Live orbital view</h2>
+          <p>
+            Interactive orbital map with real-time situational awareness.
+            Hover over objects to inspect telemetry data.
+          </p>
+          <a href="orbit-viewer.html" class="btn btn-primary" style="margin-top: 16px; margin-bottom: 24px;">Open 3D Orbit Viewer →</a>
+
+          <div class="orbital-preview-stats">
+            <div class="preview-stat">
+              <div class="preview-stat-value">2,847</div>
+              <div class="preview-stat-label">Active Satellites</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">14</div>
+              <div class="preview-stat-label">Alert Zones</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">6</div>
+              <div class="preview-stat-label">Sectors Online</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">0.3ms</div>
+              <div class="preview-stat-label">Response Latency</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbital-canvas-container">
+          <canvas id="orbital-canvas"></canvas>
+          <div class="satellite-tooltip" id="sat-tooltip">
+            <div class="satellite-tooltip-name" id="tooltip-name">SAT-AEGIS-01</div>
+            <div class="satellite-tooltip-data">
+              <span id="tooltip-alt">Altitude: 408 km</span>
+              <span id="tooltip-vel">Velocity: 7.66 km/s</span>
+              <span id="tooltip-status">Status: ● Nominal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-text">© 2026 AODS</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Docs</a>
+        <a href="#" class="footer-link">API</a>
+        <a href="#" class="footer-link">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/earth.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+
+</html>

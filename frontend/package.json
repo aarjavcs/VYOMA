@@ -1,0 +1,12 @@
+{
+  "name": "vyoma-frontend",
+  "version": "1.0.0",
+  "description": "Vyoma Space SSA — Mission Control Frontend",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
